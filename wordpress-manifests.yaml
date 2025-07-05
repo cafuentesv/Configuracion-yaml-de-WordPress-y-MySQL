@@ -1,0 +1,104 @@
+# wordpress-manifests.yaml
+# Configuración WordPress para cluster de 2 nodos
+# Master: 172.24.0.10, Worker: 172.24.0.11 (MySQL + WordPress)
+
+---
+# Deployment de WordPress
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wordpress
+  namespace: wordpress
+  labels:
+    app: wordpress
+spec:
+  # Solo 1 replica ya que tenemos un solo worker
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wordpress
+  template:
+    metadata:
+      labels:
+        app: wordpress
+    spec:
+      # Forzar a worker1 (único worker disponible)
+      nodeSelector:
+        kubernetes.io/hostname: worker1
+      containers:
+      - name: wordpress
+        image: wordpress:6.3-apache
+        env:
+        - name: WORDPRESS_DB_HOST
+          value: mysql-service:3306
+        - name: WORDPRESS_DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-database
+        - name: WORDPRESS_DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-user
+        - name: WORDPRESS_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: mysql-password
+        - name: WORDPRESS_CONFIG_EXTRA
+          value: |
+            define('WP_DEBUG', false);
+            define('WP_DEBUG_LOG', false);
+            define('WP_DEBUG_DISPLAY', false);
+            define('WP_HOME','http://172.24.0.11:30080');
+            define('WP_SITEURL','http://172.24.0.11:30080');
+        ports:
+        - containerPort: 80
+          name: wordpress
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "125m"
+          limits:
+            memory: "512Mi"
+            cpu: "250m"
+        livenessProbe:
+          httpGet:
+            path: /wp-admin/install.php
+            port: 80
+          initialDelaySeconds: 60
+          timeoutSeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /wp-admin/install.php
+            port: 80
+          initialDelaySeconds: 10
+          timeoutSeconds: 3
+          periodSeconds: 5
+        volumeMounts:
+        - name: wordpress-storage
+          mountPath: /var/www/html
+      volumes:
+      - name: wordpress-storage
+        emptyDir: {}
+
+---
+# Service para WordPress
+apiVersion: v1
+kind: Service
+metadata:
+  name: wordpress-service
+  namespace: wordpress
+  labels:
+    app: wordpress
+spec:
+  selector:
+    app: wordpress
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080
+    name: wordpress
+  type: NodePort
