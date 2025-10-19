@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intranet Corporativa | Portal Interno</title>
+    <meta name="description" content="Portal interno corporativo para empleados - Gestión de recursos, comunicación y herramientas">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pre-header -->
+    <div class="preheader bg-alliance">
+        <div class="container">
+            <div class="brand">
+                <a href="#" class="logo">
+                    <svg width="92" height="30" viewBox="0 0 123 27" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="#51514f">
+                            <path d="M21,22L21,22l-1.2-1.1c-0.2-0.2-0.5-0.2-0.6,0c0,0,0,0,0,0l-0.6,0.6"/>
+                            <circle cx="13.5" cy="13.5" r="8"/>
+                            <text x="35" y="18" font-family="Inter, sans-serif" font-weight="600" font-size="14">INTRANET</text>
+                        </g>
+                    </svg>
+                </a>
+            </div>
+            <div class="user-info">
+                <span class="welcome-text">Bienvenido, <strong id="username">Usuario</strong></span>
+                <span class="date" id="current-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="main-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#dashboard" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#employees" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Empleados</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#documents" class="nav-link">
+                            <i class="fas fa-folder"></i>
+                            <span>Documentos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#calendar" class="nav-link">
+                            <i class="fas fa-calendar"></i>
+                            <span>Calendario</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#messages" class="nav-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>Mensajes</span>
+                            <span class="badge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#reports" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reportes</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-avatar" id="userMenuBtn">
+                            <img src="https://via.placeholder.com/32x32/4A90E2/ffffff?text=U" alt="Usuario" class="avatar-img">
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#profile" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                Mi Perfil
+                            </a>
+                            <a href="#settings" class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                Configuración
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="#logout" class="dropdown-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Cerrar Sesión
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" placeholder="Buscar empleados, documentos, eventos..." class="search-input" id="searchInput">
+                <button class="search-close" id="searchClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- Los resultados se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Resumen de actividades y métricas importantes</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">247</h3>
+                            <p class="stat-label">Empleados Activos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">1,234</h3>
+                            <p class="stat-label">Documentos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-orange">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">18</h3>
+                            <p class="stat-label">Eventos Esta Semana</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number">42</h3>
+                            <p class="stat-label">Mensajes Nuevos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2 class="section-title">Acciones Rápidas</h2>
+                    <div class="actions-grid">
+                        <button class="action-card">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Nuevo Empleado</span>
+                        </button>
+                        <button class="action-card">
+                            <i class="fas fa-upload"></i>
+                            <span>Subir Documento</span>
+                        </button>
+                        <button class="action-card">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Crear Evento</span>
+                        </button>
+                        <button class="action-card">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Nuevo Anuncio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h2 class="section-title">Actividad Reciente</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon bg-blue">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text"><strong>María García</strong> se unió al equipo de Marketing</p>
+                                <span class="activity-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon bg-green">
+                                <i class="fas fa-file"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Nuevo documento: <strong>Manual de Procedimientos 2024</strong></p>
+                                <span class="activity-time">Hace 4 horas</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon bg-orange">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">Evento programado: <strong>Reunión General Mensual</strong></p>
+                                <span class="activity-time">Hace 1 día</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Employees Section -->
+            <section id="employees-section" class="content-section">
+                <div class="page-header">
+                    <h1 class="page-title">Empleados</h1>
+                    <p class="page-subtitle">Directorio de empleados y gestión de personal</p>
+                </div>
+
+                <div class="employees-controls">
+                    <div class="search-filter">
+                        <input type="text" placeholder="Buscar empleados..." class="filter-input">
+                        <select class="filter-select">
+                            <option value="">Todos los departamentos</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="ventas">Ventas</option>
+                            <option value="it">Tecnología</option>
+                            <option value="rrhh">Recursos Humanos</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Empleado
+                    </button>
+                </div>
+
+                <div class="employees-grid">
+                    <div class="employee-card">
+                        <div class="employee-avatar">
+                            <img src="https://via.placeholder.com/80x80/4A90E2/ffffff?text=JD" alt="Juan Pérez">
+                        </div>
+                        <div class="employee-info">
+                            <h3 class="employee-name">Juan Pérez</h3>
+                            <p class="employee-position">Gerente de Marketing</p>
+                            <p class="employee-department">Marketing</p>
+                            <div class="employee-contact">
+                                <span><i class="fas fa-envelope"></i> juan.perez@empresa.com</span>
+                                <span><i class="fas fa-phone"></i> +1 234 567 8900</span>
+                            </div>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn-icon" title="Ver perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon" title="Mensaje">
+                                <i class="fas fa-envelope"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">
+                            <img src="https://via.placeholder.com/80x80/E74C3C/ffffff?text=MG" alt="María García">
+                        </div>
+                        <div class="employee-info">
+                            <h3 class="employee-name">María García</h3>
+                            <p class="employee-position">Desarrolladora Senior</p>
+                            <p class="employee-department">Tecnología</p>
+                            <div class="employee-contact">
+                                <span><i class="fas fa-envelope"></i> maria.garcia@empresa.com</span>
+                                <span><i class="fas fa-phone"></i> +1 234 567 8901</span>
+                            </div>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn-icon" title="Ver perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon" title="Mensaje">
+                                <i class="fas fa-envelope"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="employee-card">
+                        <div class="employee-avatar">
+                            <img src="https://via.placeholder.com/80x80/27AE60/ffffff?text=LR" alt="Luis Rodríguez">
+                        </div>
+                        <div class="employee-info">
+                            <h3 class="employee-name">Luis Rodríguez</h3>
+                            <p class="employee-position">Analista de Ventas</p>
+                            <p class="employee-department">Ventas</p>
+                            <div class="employee-contact">
+                                <span><i class="fas fa-envelope"></i> luis.rodriguez@empresa.com</span>
+                                <span><i class="fas fa-phone"></i> +1 234 567 8902</span>
+                            </div>
+                        </div>
+                        <div class="employee-actions">
+                            <button class="btn-icon" title="Ver perfil">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn-icon" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon" title="Mensaje">
+                                <i class="fas fa-envelope"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other sections will be loaded dynamically -->
+            <section id="documents-section" class="content-section">
+                <div class="page-header">
+                    <h1 class="page-title">Documentos</h1>
+                    <p class="page-subtitle">Gestión de documentos corporativos</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>Sección en desarrollo</h3>
+                    <p>La gestión de documentos estará disponible próximamente</p>
+                </div>
+            </section>
+
+            <section id="calendar-section" class="content-section">
+                <div class="page-header">
+                    <h1 class="page-title">Calendario</h1>
+                    <p class="page-subtitle">Eventos y reuniones corporativas</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Sección en desarrollo</h3>
+                    <p>El calendario corporativo estará disponible próximamente</p>
+                </div>
+            </section>
+
+            <section id="messages-section" class="content-section">
+                <div class="page-header">
+                    <h1 class="page-title">Mensajes</h1>
+                    <p class="page-subtitle">Comunicación interna</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-comments"></i>
+                    <h3>Sección en desarrollo</h3>
+                    <p>El sistema de mensajería estará disponible próximamente</p>
+                </div>
+            </section>
+
+            <section id="reports-section" class="content-section">
+                <div class="page-header">
+                    <h1 class="page-title">Reportes</h1>
+                    <p class="page-subtitle">Análisis y métricas corporativas</p>
+                </div>
+                <div class="coming-soon">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Sección en desarrollo</h3>
+                    <p>Los reportes y análisis estarán disponibles próximamente</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2024 Intranet Corporativa. Todos los derechos reservados.</p>
+                </div>
+                <div class="footer-right">
+                    <a href="#help" class="footer-link">Ayuda</a>
+                    <a href="#support" class="footer-link">Soporte</a>
+                    <a href="#privacy" class="footer-link">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

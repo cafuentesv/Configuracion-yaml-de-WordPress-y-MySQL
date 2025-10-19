@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  intranet:
+    build: .
+    container_name: intranet-corporativa
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.intranet.rule=Host(`intranet.empresa.local`)"
+      - "traefik.http.routers.intranet.entrypoints=web"
+      - "traefik.http.services.intranet.loadbalancer.server.port=80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - intranet-network
+
+  # Opcional: Base de datos para futuras funcionalidades
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: intranet-mysql
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: rootpassword123
+  #     MYSQL_DATABASE: intranet
+  #     MYSQL_USER: intranet_user
+  #     MYSQL_PASSWORD: intranet_password
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #   ports:
+  #     - "3306:3306"
+  #   restart: unless-stopped
+  #   networks:
+  #     - intranet-network
+
+networks:
+  intranet-network:
+    driver: bridge
+
+# volumes:
+#   mysql_data:
